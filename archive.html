@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Archive · The Rats in the Walls</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a href="#main">Skip to content</a>
+  <header>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="story.html">Story</a>
+      <a href="archive.html" aria-current="page">Archive</a>
+    </nav>
+    <h1><img src="images/archive.png" srcset="images/archive@2x.png 2x" width="1030" height="180" alt="Behind the stage — 档案"></h1>
+    <p>A collection of sketches, experiments, and development materials<br>
+        behind The Rats in the Walls.</p>
+  </header>
+
+  <main id="main">
+    <section id="visual">
+      <h2>Visual Development</h2>
+      <div>
+        <p>The visual identity of <cite>The Rats in the Walls</cite> is built around monochromatic hand-drawn illustrations, contrasting textures, and selective uses of color.</p>
+        <p>We wanted the estate to feel as though it had been inhabited long before the player’s arrival. Each room contains traces of everyday life, from an unfinished letter on a desk to a carefully folded military uniform inside a wardrobe.</p>
+        <p>As we drew each room, we considered what the furniture, lighting, and personal belongings might tell us about the people who once occupied these spaces.</p>
+      </div>
+      <div>
+        <h3>Building Exham Priory</h3>
+        <div class="columns">
+          <img src="images/living.jpg" srcset="images/living@2x.jpg 2x" width="1200" height="525" alt="Illustration of a living room with a fireplace and portraits.">
+          <img src="images/bedroom.jpg" srcset="images/bedroom@2x.jpg 2x" width="1200" height="525" alt="Illustration of a bedroom with a four-poster bed and a closed wardrobe.">
+          <img src="images/study.jpg" srcset="images/study@2x.jpg 2x" width="1200" height="525" alt="Illustration of a study with a writing desk, a box of papers, and a lamp.">
+          <img src="images/cellar.jpg" srcset="images/cellar@2x.jpg 2x" width="1200" height="525" alt="Illustration of a cellar with blue light tracing the cracks in a stone chamber.">
+        </div>
+        <p>Within the predominantly black-and-white environments, color serves as a visual guide.</p>
+        <p><strong>Blue</strong> highlights collectible keywords, interactive elements, and connections within the notebook. Its consistency helps players recognize important information without disturbing the atmosphere of the surrounding environment.</p>
+        <p>The contrast between monochromatic illustrations and saturated color distinguishes the physical world of the estate from the information gathered by the investigator.</p>
+      </div>
+    </section>
+
+    <section id="puzzle">
+      <h2><span>puzzle design<b>.</b></span> connections</h2>
+      <div class="columns">
+        <div>
+          <p>The notebook is the central mechanic of the game. As players explore Exham Priory, they collect keywords from documents, objects, and observations.</p>
+          <p>Each group of four related keywords represents an event, relationship, or piece of history. Connecting them unlocks a new notebook entry that adds context to the investigation.</p>
+        </div>
+        <div>
+          <p>Designing this system meant deciding which rooms would hold each clue and how individual discoveries would contribute to the larger narrative.</p>
+          <p>We developed a series of flowcharts to map the relationships between objects, keywords, and story progression so that players could gradually reconstruct the mystery through exploration.</p>
+        </div>
+      </div>
+      <img src="images/flowchart.jpg" srcset="images/flowchart@2x.jpg 2x" width="1400" height="435" loading="lazy"
+             alt="A flowchart illustrating the connections between room sketches, object notes, and story entries from Figma">
+    </section>
+
+    <section id="sounds">
+      <div>
+        <h2>Sounds</h2>
+        <p>In Lovecraft’s original story, the first indication that something is wrong comes from a sound. Long before the narrator discovers what lies beneath Exham Priory, he hears the movement of rats behind its walls.</p>
+      </div>
+      <div>
+        <p>We wanted sound to play a similarly important role in our adaptation. Each room has its own musical accompaniment, reflecting its atmosphere and the memories associated with it.</p>
+        <p>In the upper rooms, delicate melodies by Erik Satie and Frédéric Chopin create a sense of melancholy and familiarity, with an underlying feeling of unease.</p>
+        <p>As the player descends into the basement, the music shifts toward darker ambient sounds. The familiar melodies disappear, leaving the player surrounded by sounds whose origins are difficult to identify.</p>
+      </div>
+      <div class="player">
+        <label for="track">Listen to the rooms</label>
+        <select id="track" aria-controls="music">
+          <option value="living" data-title="Gnossienne No. 1" data-credit="Erik Satie">Living room</option>
+          <option value="bedroom" data-title="Nocturne in C-sharp Minor, B. 49" data-credit="Frédéric Chopin · Frank Levy">Bedroom</option>
+          <option value="study" data-title="Propositional Knowledge" data-credit="CrowProducer">Study</option>
+          <option value="cellar" data-title="There’s Something Outside" data-credit="CrowProducer">Underground chamber</option>
+        </select>
+        <p aria-live="polite" id="now-playing"><cite>Gnossienne No. 1</cite><br>Erik Satie</p>
+        <audio id="music" controls preload="metadata" src="audio/living.mp3" aria-label="Room soundtrack" aria-describedby="now-playing">
+          <a href="audio/living.mp3">Listen to the living room track</a>
+        </audio>
+      </div>
+    </section>
+
+    <section id="credits">
+      <h2>credits</h2>
+      <p><cite>The Rats in the Walls</cite> is an interactive narrative puzzle game developed as a collaborative final project for Communication Labs at New York University’s Interactive Media Arts program, Fall 2026.</p>
+      <div class="columns">
+        <div>
+          <h3>Jiali Yang</h3>
+          <p>Art Direction · Visual Design · Illustration · Programming</p>
+          <h3>Ivy Bu</h3>
+          <p>Writing · Notebook Design · Keyword Mapping · Proofreading</p>
+          <h3>Original Text</h3>
+          <p><a href="https://www.hplovecraft.com/writings/texts/fiction/rw.aspx">The Rats in the Walls</a> (1924)<br>
+            Written by H. P. Lovecraft<br>Originally published in <cite>Weird Tales</cite>, March 1924.</p>
+        </div>
+        <div>
+          <h3>Music</h3>
+          <p><strong>Erik Satie</strong><br>
+            <cite>Gnossienne No. 1</cite> — Viola and Harp</p>
+          <p><strong>Frédéric Chopin</strong><br>
+            <cite>Nocturne in C-sharp Minor, B. 49</cite><br>Performed by Frank Levy</p>
+          <p><strong>CrowProducer</strong><br>
+            <cite>Propositional Knowledge</cite>>命题性知识</span><br>
+            <cite>There’s Something Outside</cite></p>
+        </div>
+      </div>
+      <h3>Special Thanks</h3>
+      <p>To our professor, graduate assistant, classmates, and everyone who participated in playtesting and contributed feedback throughout the development process.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Introduction to Web Design and Computer Principles Final Project Fall 2026</p>
+    <a href="#top">Back to top</a>
+  </footer>
+</body>
+</html>

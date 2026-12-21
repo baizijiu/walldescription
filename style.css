@@ -1,0 +1,150 @@
+/* Codex assisted with CSS  and responsive design organization. */
+
+@font-face { font-family: Tinos; src: url("fonts/Tinos-Regular.ttf"); }
+@font-face { font-family: Tinos; src: url("fonts/Tinos-Bold.ttf"); font-weight: bold; }
+@font-face { font-family: Tinos; src: url("fonts/Tinos-Italic.ttf"); font-style: italic; }
+@font-face { font-family: "Special Elite"; src: url("fonts/SpecialElite-Regular.ttf"); }
+@font-face { font-family: "Noto Serif SC"; src: url("fonts/NotoSerifSC-Subset.ttf"); }
+
+:root {
+  --blue: #002fa7;
+  --ink: #1d1d1d;
+  --paper: #e8e8e8;
+  --type: "Special Elite", Tinos, serif;
+  --rail: 6vw;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  border-left: var(--rail) solid var(--ink);
+  padding: 0 5vw 0 14vw;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.5 Tinos, "Noto Serif SC", serif;
+}
+
+header, main, footer { max-width: 74rem; margin: auto; }
+header, footer, #credits > p { text-align: center; font: 1rem/1.7 var(--type); }
+header { border-bottom: 1px solid; padding: 4.5vw 0 2rem; }
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid;
+  padding: 2rem 0;
+  margin-top: 5rem;
+}
+main > * { margin-top: 3.75rem; }
+
+h1, h2 { font: clamp(2rem, 4.2vw, 4rem)/1.2 var(--type); }
+h1 { max-width: 64rem; margin: auto; }
+h2 { margin: 0 0 .4em; }
+h3, p, .demo h2, #visual h2 { margin: 0; }
+p + p { margin-top: .6rem; }
+img, select, iframe { display: block; width: 100%; height: auto; }
+
+a:link, strong, kbd, .demo p, .player cite, #tabletop em,
+#visual h3, #puzzle h2, #credits h2,
+#credits h3:not(:last-of-type), #credits > h3 { color: var(--blue); }
+a:hover { color: #001d72; text-decoration-thickness: 2px; }
+a:visited { color: #001d72 }
+a:active { color: #741429; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+body > a { position: fixed; left: -100vw; padding: .5rem; background: white; z-index: 2; }
+body > a:focus { left: 1rem; }
+
+/* Navigation */
+nav, aside, .player { display: flex; flex-direction: column; }
+nav {
+  position: fixed;
+  top: 12vw;
+  left: var(--rail);
+  align-items: start;
+  gap: 1.4rem;
+  font: 1.25rem/1 var(--type);
+}
+nav a:any-link { padding: .65em .55em .4em 1.4em; color: var(--ink); background: #adadad; text-decoration: none; }
+nav a[aria-current] { width: min(12vw, 9.5rem); padding: .55em .55em .35em 0; text-align: right; font-size: 1.5rem; }
+nav a[aria-current], nav a:hover { color: white; background: var(--blue); }
+
+/* Layout */
+.columns, .story, .steps, #visual, #sounds { display: grid; gap: 1.4rem 4%; }
+.columns { grid-template-columns: 1fr 1fr; }
+.steps { grid-template-columns: repeat(3, 1fr); }
+.story { grid-template-columns: 3fr 1fr; }
+#visual { grid-template-columns: 25% 1fr; }
+#sounds { grid-template-columns: 1fr 1.75fr minmax(17rem, 1.5fr); }
+
+section.columns h2, .story section h2, #visual h2, .steps h2, .demo h2, .story a {
+  text-transform: uppercase;
+  text-align: left;
+}
+.demo h2, #tabletop span:first-child, #puzzle span { background: var(--ink); color: var(--paper); }
+
+@media (width > 720px) {
+  .columns > section { text-align: center; }
+  section.columns, #visual > div:last-child,
+  #credits .columns > div:first-child, #tabletop { text-align: right; }
+  #visual img { aspect-ratio: 1.76; object-fit: cover; }
+}
+
+/* Home */
+.demo { display: flex; flex-wrap: wrap; align-items: end; justify-content: end; gap: 1.2rem; }
+.demo h2 { font-size: clamp(1.8rem, 3.3vw, 3rem); padding: .48em 1em .22em; }
+iframe { aspect-ratio: 16/9; border: 0; }
+.steps h2 { font-size: clamp(1.3rem, 2.3vw, 2.25rem); }
+kbd { font-family: var(--type); }
+
+/* Story */
+.story a { display: inline-block; margin-top: 1rem; }
+aside, .player { padding: 1.3rem; }
+aside { background: #404040; color: white; justify-content: space-evenly; }
+aside h2 { font: bold 1.25rem/1.2 Tinos, serif; }
+aside p + h2, .columns > section p + p, #puzzle img { margin-top: 1.25rem; }
+.columns > section:not(#tabletop) { background: #d9d9d9; padding: 2rem; }
+.columns > section h2, #sounds h2 { font: clamp(2rem, 3.8vw, 3.8rem)/1.15 Tinos, serif; }
+#tabletop { border: 2px solid; padding-bottom: 2rem; }
+#tabletop p, #tabletop span { display: block; padding-inline: 2rem; }
+#tabletop span:first-child { text-align: left; margin-bottom: .2em; padding: .2em .5em; }
+#tabletop em { font-style: normal; }
+
+/* Archive */
+#visual h2 { grid-column: 1 / -1; }
+#visual h3 { text-align: left; font-weight: normal; }
+#visual .columns { gap: 1rem; margin: .6rem 0 1.4rem; }
+#puzzle h2, #credits h2 { font-size: clamp(1.6rem, 2.9vw, 3rem); }
+#puzzle span { display: inline-block; font-size: min(4.1vw, 4rem); padding: .32em .2em .06em; }
+#puzzle b { color: #497aff; }
+
+.player { gap: 1rem; background: #d9d9d9; }
+label, select, #credits > h3 { font: 1rem/1.4 var(--type); }
+select { padding: .65rem; background: var(--paper); cursor: pointer; }
+audio { width: 100%; min-height: 54px; margin-top: auto; }
+
+#credits { text-align: center; margin-top: 7rem; }
+#credits h2 { letter-spacing: .5em; text-decoration: underline 1px; }
+#credits > p { max-width: 52rem; margin: 1rem auto; }
+#credits .columns { margin: 2.5rem 0 4rem; text-align: left; }
+#credits h3 { font-size: 1.05rem; }
+#credits p + :is(h3, p) { margin-top: 1.3rem; }
+
+@media (max-width: 1050px) {
+  :root { --rail: 0px; }
+  body { padding: 4rem 5vw 0; }
+  nav { top: 0; width: 100%; padding: .5rem 3vw 0; flex-direction: row; gap: .3rem; background: var(--ink); z-index: 1; }
+  nav a:any-link { width: auto; padding: 1rem 3vw .7rem; font-size: 1rem; }
+  .story { grid-template-columns: 2fr 1fr; }
+  .story .columns { display: block; }
+  .story img { float: left; width: 46%; margin: 0 1rem 1rem 0; }
+  #sounds { grid-template-columns: 1fr 1.5fr; }
+  .player { grid-column: 1 / -1; }
+}
+@media (max-width: 720px) {
+  main > *, footer, #credits { margin-top: 2.5rem; }
+  .columns, .story, .steps, #visual, #sounds { grid-template-columns: 100%; }
+  section.columns h2, .story section h2, #visual h2, #puzzle span { font-size: 8.4vw; }
+  section.columns br { display: none; }
+  .demo h2 { width: 100%; text-align: center; }
+  iframe { height: 70dvh; }
+  .story img { float: none; width: 100%; }
+}
